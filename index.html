@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ============================================================
+     SOUL WEB AGENCY — single-page site
+     Edit text: see the TRANSLATIONS object near the bottom of this file.
+     Edit prices: see the CONFIG constants at the top of that script.
+     ============================================================ -->
+
+<title>Soul Web Agency — Professional websites for small businesses</title>
+<meta name="description" content="Soul Web Agency designs, builds and customizes fast, mobile-first websites for small businesses and entrepreneurs. Fixed, transparent prices from 500 DH. Based in Morocco, working worldwide.">
+<meta name="claude:search" content="Marketing site for Soul Web Agency, a Moroccan web studio that builds websites for small businesses. Dark luxury design with violet and cyan glows, glassmorphism cards and a floating 3D browser mockup. Visitors can switch between English, French and Arabic (right-to-left), browse services, one live project plus concept layouts, fixed prices and an FAQ accordion, then start a prefilled WhatsApp chat. Similar to a Stripe or Linear style agency landing page.">
+<link rel="canonical" href="https://REPLACE-WITH-YOUR-DOMAIN.com/">
+<meta name="theme-color" content="#07070C">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph / social preview -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Soul Web Agency">
+<meta property="og:title" content="Soul Web Agency — Websites that make your business unforgettable">
+<meta property="og:description" content="Custom, fast, mobile-first websites for small businesses. Fixed prices from 500 DH. Chat with us on WhatsApp.">
+<meta property="og:url" content="https://REPLACE-WITH-YOUR-DOMAIN.com/">
+<meta property="og:image" content="https://REPLACE-WITH-YOUR-DOMAIN.com/og-image.jpg">
+<meta property="og:image:alt" content="Soul Web Agency — web design studio">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="ar_MA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Soul Web Agency — Websites that make your business unforgettable">
+<meta name="twitter:description" content="Custom, fast, mobile-first websites for small businesses. Fixed prices from 500 DH.">
+<meta name="twitter:image" content="https://REPLACE-WITH-YOUR-DOMAIN.com/og-image.jpg">
+
+<!-- Fonts: loaded non-blocking so first paint is not delayed -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Cairo:wght@400;600;700;800&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Cairo:wght@400;600;700;800&display=swap"></noscript>
+
+<style>
+/* ---------- DESIGN TOKENS ---------- */
+:root{
+  --bg:#07070C; --surface:#12121C; --surface-2:#171724;
+  --primary:#7C5CFF; --primary-bright:#8E72FF; --accent:#22D3EE; --gold:#D4AF37;
+  --text:#F5F5FA; --muted:#A0A3B5; --line:rgba(245,245,250,.10); --line-strong:rgba(245,245,250,.18);
+  --glass:rgba(23,23,36,.62); --radius:20px; --radius-sm:14px;
+  --font-head:"Sora",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-ar:"Cairo","Noto Naskh Arabic",system-ui,sans-serif;
+  --shadow:0 24px 60px -20px rgba(0,0,0,.75); --glow:0 0 60px -12px rgba(124,92,255,.55);
+  --maxw:1180px; --pad:clamp(18px,5vw,40px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16.5px/1.65 var(--font-body);
+  overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html[dir="rtl"] body{font-family:var(--font-ar);line-height:1.8}
+h1,h2,h3,h4,.font-head{font-family:var(--font-head);line-height:1.12;letter-spacing:-.02em;margin:0;font-weight:700}
+html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3,html[dir="rtl"] h4{font-family:var(--font-ar);letter-spacing:0;line-height:1.3}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+
+<style>
+/* ---------- SHARED COMPONENTS ---------- */
+.container{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--pad)}
+.section{position:relative;padding-block:clamp(72px,10vw,132px);overflow:hidden}
+.skip{position:absolute;inset-inline-start:-9999px;top:10px;z-index:200;background:var(--primary);
+  color:#fff;padding:12px 18px;border-radius:10px;font-weight:600}
+.skip:focus{inset-inline-start:12px}
+
+/* Section heading block */
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+html[dir="rtl"] .eyebrow{letter-spacing:0}
+.eyebrow::before{content:"";width:28px;height:1px;background:linear-gradient(to right,transparent,var(--gold))}
+.s-title{font-size:clamp(28px,4.4vw,46px)}
+.s-sub{color:var(--muted);max-width:62ch;margin-top:16px;font-size:17px}
+.head-wrap{max-width:720px;margin-bottom:clamp(40px,5vw,64px)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--font-body);
+  font-size:16px;font-weight:600;padding:15px 26px;border-radius:999px;border:1px solid transparent;
+  cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .25s;
+  text-align:center;line-height:1.2}
+html[dir="rtl"] .btn{font-family:var(--font-ar)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-primary{background:linear-gradient(120deg,var(--primary-bright),var(--accent));color:#06060B;
+  box-shadow:0 10px 30px -10px rgba(124,92,255,.8)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 44px -12px rgba(34,211,238,.6)}
+.btn-ghost{background:rgba(245,245,250,.04);color:var(--text);border-color:var(--line-strong);backdrop-filter:blur(8px)}
+.btn-ghost:hover{transform:translateY(-3px);background:rgba(245,245,250,.09);border-color:var(--primary)}
+.btn-block{width:100%}
+.btn-sm{padding:11px 18px;font-size:14.5px}
+
+/* Glass card: hairline gradient border + inner highlight */
+.glass{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);
+  backdrop-filter:blur(14px);box-shadow:var(--shadow);overflow:hidden}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(140deg,rgba(255,255,255,.18),transparent 38%,transparent 62%,rgba(124,92,255,.26));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude}
+.lift{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.lift:hover{transform:translateY(-6px);border-color:rgba(124,92,255,.5);
+  box-shadow:0 30px 70px -24px rgba(124,92,255,.45)}
+
+/* Ambient background glows (decorative) */
+.glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none;z-index:0}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.035;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* Icon chip */
+.chip{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;flex:none;
+  background:linear-gradient(145deg,rgba(124,92,255,.22),rgba(34,211,238,.10));
+  border:1px solid rgba(124,92,255,.32);color:var(--accent)}
+.chip svg{width:24px;height:24px}
+
+/* Scroll reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
+/* Placeholder marker — remove these badges once real content is in */
+.ph{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--gold);background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.35);
+  padding:4px 9px;border-radius:999px;line-height:1}
+html[dir="rtl"] .ph{letter-spacing:0}
+</style>
+
+<!-- Inline SVG icon sprite. Generic icons only (no third-party brand marks). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="sk" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></g>
+  </defs>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.6a8.4 8.4 0 0 1-12.3 7.4L4 20.5l1.6-4.5A8.4 8.4 0 1 1 21 11.6Z"/><path d="M8.6 11.5h.01M12 11.5h.01M15.4 11.5h.01"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l4.2-1.1L19 8.1l-3.1-3.1L4.1 16.8 3 21Z"/><path d="M14.6 6.3l3.1 3.1"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8.5 4.6L12 12.2 3.5 7.6 12 3Z"/><path d="M3.5 12.4 12 17l8.5-4.6"/><path d="M3.5 16.8 12 21.4l8.5-4.6"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3.5h2.2l2.4 10.3h10.3l1.9-7.6H6"/><circle cx="9.3" cy="18.8" r="1.6"/><circle cx="17.4" cy="18.8" r="1.6"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.3 12a8.3 8.3 0 1 1-2.5-5.9"/><path d="M20.4 3.6v4.3h-4.3"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14.5 14.5 0 0 1 0 18 14.5 14.5 0 0 1 0-18Z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="currentColor"><path d="M13.3 2 4.6 13.4h5.3L8.5 22l8.9-11.7h-5.4L13.3 2Z"/></symbol>
+  <symbol id="i-mobile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.6" y="2.3" width="10.8" height="19.4" rx="2.6"/><path d="M10.8 18.6h2.4"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l1.9 5.5 5.5 1.9-5.5 1.9L12 17.4l-1.9-5.5L4.6 10l5.5-1.9L12 2.6Z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6.5 9.2 17.3 4 12.1"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.2l6 6 6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15"/><path d="M13.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 5.4C6.3 6.9 4.4 9.8 4.4 13.3c0 3.2 1.8 5.3 4.3 5.3 2.2 0 3.8-1.6 3.8-3.7 0-2-1.4-3.5-3.3-3.5-.4 0-.8.1-1 .2.3-1.6 1.6-3.1 3.3-4L9.6 5.4Zm9 0c-3.3 1.5-5.2 4.4-5.2 7.9 0 3.2 1.8 5.3 4.3 5.3 2.2 0 3.8-1.6 3.8-3.7 0-2-1.4-3.5-3.3-3.5-.4 0-.8.1-1 .2.3-1.6 1.6-3.1 3.3-4l-1.9-2.2Z"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.4" y="13.4" width="4.2" height="6.4" rx="2.1"/><rect x="17.4" y="13.4" width="4.2" height="6.4" rx="2.1"/><path d="M19.5 19.8a3.4 3.4 0 0 1-3.4 2.4h-2.3"/></symbol>
+</svg>
+
+<div class="grain" aria-hidden="true"></div>
+<a class="skip" href="#main" data-i18n="skip">Skip to main content</a>
+
+<style>
+/* ---------- HEADER ---------- */
+.hdr{position:sticky;top:0;z-index:100;transition:background .3s,border-color .3s,backdrop-filter .3s;
+  border-bottom:1px solid transparent}
+.hdr.stuck{background:rgba(7,7,12,.78);backdrop-filter:blur(18px) saturate(140%);border-bottom-color:var(--line)}
+.hdr-in{display:flex;align-items:center;gap:18px;height:74px}
+.logo{display:flex;align-items:center;gap:11px;font-family:var(--font-head);font-weight:800;
+  font-size:15px;letter-spacing:.08em;white-space:nowrap}
+html[dir="rtl"] .logo{font-family:var(--font-ar);letter-spacing:0}
+.logo-mark{width:34px;height:34px;border-radius:11px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(140deg,var(--primary),var(--accent));color:#06060B;font-size:17px;
+  box-shadow:0 6px 20px -6px rgba(124,92,255,.9)}
+.logo-mark svg{width:19px;height:19px}
+.logo b{color:var(--text)} .logo-words span{color:var(--muted);font-weight:600}
+.nav{margin-inline-start:auto;display:flex;align-items:center;gap:4px}
+.nav a{padding:9px 13px;border-radius:10px;font-size:14.5px;font-weight:500;color:var(--muted);transition:color .2s,background .2s}
+.nav a:hover{color:var(--text);background:rgba(245,245,250,.06)}
+.hdr-right{display:flex;align-items:center;gap:10px}
+/* Language switcher */
+.lang{display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(245,245,250,.05);border:1px solid var(--line)}
+.lang button{all:unset;cursor:pointer;font-family:var(--font-body);font-size:12.5px;font-weight:700;
+  letter-spacing:.04em;padding:7px 11px;border-radius:999px;color:var(--muted);transition:background .2s,color .2s}
+.lang button:hover{color:var(--text)}
+.lang button[aria-pressed="true"]{background:linear-gradient(120deg,var(--primary-bright),var(--accent));color:#06060B}
+.lang button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.burger{all:unset;display:none;cursor:pointer;width:42px;height:42px;border-radius:12px;
+  border:1px solid var(--line)!important;color:var(--text);place-items:center}
+.burger svg{width:22px;height:22px}
+.burger .x{display:none}
+.burger[aria-expanded="true"] .x{display:block}
+.burger[aria-expanded="true"] .m{display:none}
+@media (max-width:960px){
+  .nav{position:fixed;inset-block-start:74px;inset-inline:0;flex-direction:column;align-items:stretch;gap:2px;
+    background:rgba(10,10,18,.97);backdrop-filter:blur(20px);border-block:1px solid var(--line);
+    padding:14px var(--pad) 26px;margin:0;transform:translateY(-130%);transition:transform .38s cubic-bezier(.2,.8,.2,1);
+    max-height:calc(100dvh - 74px);overflow-y:auto}
+  .nav.open{transform:none}
+  .nav a{padding:15px 12px;font-size:17px;color:var(--text);border-bottom:1px solid var(--line)}
+  .nav .nav-cta{margin-top:16px}
+  .burger{display:grid}
+  .hdr-right .btn-wa{display:none}
+}
+@media (min-width:961px){.nav .nav-cta{display:none}}
+@media (max-width:420px){.logo-words span{display:none}}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;padding-block:clamp(56px,8vw,96px) clamp(60px,8vw,110px);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,64px);align-items:center}
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr;gap:52px}}
+.hero-badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px 7px 9px;border-radius:999px;
+  background:rgba(245,245,250,.05);border:1px solid var(--line-strong);font-size:13.5px;color:var(--muted);margin-bottom:26px}
+html[dir="rtl"] .hero-badge{padding:7px 9px 7px 15px}
+.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 0 4px rgba(34,211,238,.18);flex:none}
+h1{font-size:clamp(36px,6.4vw,66px);font-weight:800;letter-spacing:-.035em}
+html[dir="rtl"] h1{letter-spacing:0;font-size:clamp(32px,5.6vw,58px)}
+h1 .hl{background:linear-gradient(100deg,#B9A6FF 0%,var(--primary-bright) 32%,var(--accent) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{color:var(--muted);font-size:clamp(16.5px,1.9vw,19.5px);max-width:52ch;margin-top:24px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.hero-note{margin-top:22px;font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.hero-note svg{width:16px;height:16px;color:var(--gold);flex:none}
+
+/* 3D floating browser mockup — pure CSS, no images */
+.stage{perspective:1400px;position:relative}
+.mock{transform:rotateY(-13deg) rotateX(7deg) rotate(.6deg);transform-style:preserve-3d;
+  border-radius:16px;overflow:hidden;background:#0C0C15;border:1px solid var(--line-strong);
+  box-shadow:0 50px 90px -40px rgba(0,0,0,.9),0 0 90px -30px rgba(124,92,255,.5);
+  animation:float 7s ease-in-out infinite}
+html[dir="rtl"] .mock{transform:rotateY(13deg) rotateX(7deg) rotate(-.6deg)}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -16px}}
+.mock-bar{display:flex;align-items:center;gap:7px;padding:11px 13px;background:#14141F;border-bottom:1px solid var(--line)}
+.mock-bar i{width:9px;height:9px;border-radius:50%;background:#2D2D40;flex:none}
+.mock-bar i:first-child{background:#FF5F57}.mock-bar i:nth-child(2){background:#FEBC2E}.mock-bar i:nth-child(3){background:#28C840}
+.mock-url{flex:1;height:20px;border-radius:6px;background:#1D1D2B;margin-inline-start:8px;display:flex;
+  align-items:center;padding-inline:9px;font:600 9.5px/1 var(--font-body);color:#6E7288;letter-spacing:.03em}
+.mock-body{padding:20px;display:grid;gap:14px;background:
+  radial-gradient(120% 90% at 85% 0%,rgba(124,92,255,.22),transparent 60%),#0C0C15}
+.mock-nav{display:flex;align-items:center;gap:7px}
+.mock-nav .b{width:22px;height:8px;border-radius:3px;background:rgba(245,245,250,.16)}
+.mock-nav .b:first-child{width:38px;background:linear-gradient(90deg,var(--primary),var(--accent))}
+.mock-nav .pill{margin-inline-start:auto;width:44px;height:14px;border-radius:999px;
+  background:linear-gradient(120deg,var(--primary-bright),var(--accent))}
+.mock-h{height:16px;border-radius:5px;background:rgba(245,245,250,.82);width:78%}
+.mock-h.s{height:16px;width:52%;background:linear-gradient(90deg,var(--accent),var(--gold))}
+.mock-l{height:7px;border-radius:4px;background:rgba(245,245,250,.2)}
+.mock-l.w1{width:92%}.mock-l.w2{width:72%}
+.mock-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
+.mock-card{height:62px;border-radius:10px;border:1px solid var(--line);
+  background:linear-gradient(160deg,rgba(124,92,255,.16),rgba(34,211,238,.06));
+  padding:9px;display:grid;gap:6px;align-content:start}
+.mock-card .dot{width:16px;height:16px;border-radius:5px;background:linear-gradient(140deg,var(--primary),var(--accent))}
+.mock-card .ln{height:5px;border-radius:3px;background:rgba(245,245,250,.24)}
+.mock-card .ln.sm{width:60%}
+/* Floating info card in front of the mockup */
+.float-card{position:absolute;inset-inline-end:-14px;inset-block-end:-26px;z-index:3;padding:14px 18px;
+  border-radius:16px;display:flex;align-items:center;gap:12px;animation:float2 7s ease-in-out infinite .9s}
+@keyframes float2{0%,100%{translate:0 0}50%{translate:0 12px}}
+.float-card .chip{width:40px;height:40px;border-radius:12px}
+.float-card .chip svg{width:19px;height:19px}
+.float-card b{display:block;font-family:var(--font-head);font-size:14.5px}
+html[dir="rtl"] .float-card b{font-family:var(--font-ar)}
+.float-card small{color:var(--muted);font-size:12px}
+@media (max-width:560px){.float-card{inset-inline-end:0;inset-block-end:-20px;padding:11px 14px}}
+</style>
+
+<header class="hdr" id="hdr">
+  <div class="container hdr-in">
+    <a class="logo" href="#top" aria-label="Soul Web Agency — home">
+      <span class="logo-mark" aria-hidden="true"><svg><use href="#i-sparkle"/></svg></span>
+      <span class="logo-words"><b>SOUL</b> <span>WEB AGENCY</span></span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <a href="#services" data-i18n="nav.services">Services</a>
+      <a href="#work" data-i18n="nav.work">Work</a>
+      <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
+      <a href="#process" data-i18n="nav.process">Process</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+      <a class="btn btn-primary nav-cta js-wa" href="#" data-wa="general">
+        <svg aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="cta.whatsapp">Chat on WhatsApp</span>
+      </a>
+    </nav>
+
+    <div class="hdr-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+        <button type="button" data-lang="ar" aria-pressed="false" lang="ar">AR</button>
+      </div>
+      <a class="btn btn-primary btn-sm btn-wa js-wa" href="#" data-wa="general">
+        <svg aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="cta.whatsappShort">WhatsApp</span>
+      </a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+        <svg class="m" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="x" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- ============ 1. HERO ============ -->
+<section class="hero">
+  <div class="glow" style="width:620px;height:620px;background:#7C5CFF;inset-inline-start:-180px;top:-240px;opacity:.38"></div>
+  <div class="glow" style="width:460px;height:460px;background:#22D3EE;inset-inline-end:-140px;top:120px;opacity:.2"></div>
+  <div class="container hero-grid">
+    <div>
+      <p class="hero-badge"><span class="dot"></span><span data-i18n="hero.badge">Based in Morocco — working with clients worldwide</span></p>
+      <h1 data-i18n-html="hero.title">Websites that make your business <span class="hl">unforgettable</span></h1>
+      <p class="hero-sub" data-i18n="hero.sub">Custom, fast, mobile-first websites for small businesses — designed in days, at a fixed price you know before we start.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary js-wa" href="#" data-wa="general">
+          <svg aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="cta.whatsapp">Chat on WhatsApp</span>
+        </a>
+        <a class="btn btn-ghost" href="#work">
+          <span data-i18n="cta.work">View our work</span><svg aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+      <p class="hero-note"><svg aria-hidden="true"><use href="#i-bolt"/></svg><span data-i18n="hero.note">Fixed prices from 500 DH. No hidden fees, no surprise invoices.</span></p>
+    </div>
+
+    <!-- Decorative 3D browser mockup (pure CSS) -->
+    <div class="stage reveal" aria-hidden="true">
+      <div class="mock">
+        <div class="mock-bar"><i></i><i></i><i></i><div class="mock-url">yourbusiness.ma</div></div>
+        <div class="mock-body">
+          <div class="mock-nav"><span class="b"></span><span class="b"></span><span class="b"></span><span class="pill"></span></div>
+          <div class="mock-h"></div><div class="mock-h s"></div>
+          <div class="mock-l w1"></div><div class="mock-l w2"></div>
+          <div class="mock-cards">
+            <div class="mock-card"><span class="dot"></span><span class="ln"></span><span class="ln sm"></span></div>
+            <div class="mock-card"><span class="dot"></span><span class="ln"></span><span class="ln sm"></span></div>
+            <div class="mock-card"><span class="dot"></span><span class="ln"></span><span class="ln sm"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="float-card glass">
+        <span class="chip"><svg><use href="#i-mobile"/></svg></span>
+        <span><b data-i18n="hero.float.t">Looks right on every phone</b><small data-i18n="hero.float.s">Tested on real devices</small></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ---------- 2. TRUST STRIP ---------- */
+.trust{padding-block:clamp(10px,3vw,24px)}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media (max-width:860px){.trust-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:460px){.trust-grid{grid-template-columns:1fr}}
+.trust-card{padding:24px 22px;display:grid;gap:12px;align-content:start}
+.trust-card .chip{width:42px;height:42px;border-radius:13px}
+.trust-card .chip svg{width:20px;height:20px}
+.trust-card b{font-family:var(--font-head);font-size:16.5px;letter-spacing:-.01em}
+html[dir="rtl"] .trust-card b{font-family:var(--font-ar);letter-spacing:0}
+.trust-card p{color:var(--muted);font-size:14.5px;line-height:1.55}
+
+/* ---------- 3. SERVICES ---------- */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:900px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.svc-grid{grid-template-columns:1fr}}
+.svc{padding:30px 26px;display:grid;gap:16px;align-content:start}
+.svc h3{font-size:19px}
+.svc p{color:var(--muted);font-size:15.5px}
+.svc:nth-child(4),.svc:nth-child(5){grid-column:span 1}
+@media (min-width:901px){.svc:nth-child(4){grid-column:span 1}.svc:nth-child(5){grid-column:span 2}}
+
+/* ---------- 4. PORTFOLIO ---------- */
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:980px){.work-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.work-grid{grid-template-columns:1fr}}
+.card-work{display:flex;flex-direction:column}
+.thumb{position:relative;aspect-ratio:4/3;overflow:hidden;background:#0B0B13;
+  border-bottom:1px solid var(--line)}
+.thumb .ph{position:absolute;inset-block-end:12px;inset-inline-start:12px;z-index:4;backdrop-filter:blur(6px);background:rgba(10,10,18,.72)}
+/* Styled placeholder "screenshot": a miniature site layout rendered in CSS */
+.mini{position:absolute;inset:0;padding:16px 16px 42px;display:grid;gap:9px;align-content:space-evenly;
+  transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card-work:hover .mini{transform:scale(1.06)}
+.mini-top{display:flex;align-items:center;gap:6px}
+.mini-top .d{width:26px;height:6px;border-radius:3px;background:rgba(245,245,250,.2)}
+.mini-top .d:first-child{width:34px;background:var(--mini-a)}
+.mini-top .p{margin-inline-start:auto;width:34px;height:11px;border-radius:999px;background:var(--mini-a)}
+.mini-hero{height:52px;border-radius:9px;background:linear-gradient(135deg,#7C5CFF,#22D3EE);
+  filter:hue-rotate(var(--mini-h,0deg));opacity:.92}
+.mini-hero.tall{height:74px}
+.mini-l{height:6px;border-radius:3px;background:rgba(245,245,250,.22)}
+.mini-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.mini-row.two{grid-template-columns:repeat(2,1fr)}
+.mini-box{height:30px;border-radius:7px;background:rgba(245,245,250,.07);border:1px solid var(--line)}
+.mini-box.fill{background:linear-gradient(140deg,var(--mini-a),transparent)}
+.thumb-overlay{position:absolute;inset:0;z-index:3;display:grid;place-items:center;
+  background:linear-gradient(to top,rgba(7,7,12,.92),rgba(7,7,12,.25));
+  opacity:0;transition:opacity .35s}
+.card-work:hover .thumb-overlay,.card-work:focus-within .thumb-overlay{opacity:1}
+.work-meta{padding:20px 22px 24px;display:grid;gap:7px}
+.work-meta h3{font-size:17.5px}
+.work-meta p{color:var(--muted);font-size:14px}
+/* Featured live project */
+.feat{display:grid;grid-template-columns:1.02fr .98fr;margin-bottom:clamp(30px,4vw,46px)}
+@media (max-width:860px){.feat{grid-template-columns:1fr}}
+.feat-shot{position:relative;aspect-ratio:4/3;background:#0B0B13;overflow:hidden;
+  border-inline-end:1px solid var(--line)}
+@media (max-width:860px){.feat-shot{border-inline-end:0;border-block-end:1px solid var(--line);aspect-ratio:16/10}}
+.feat-shot .ph{position:absolute;inset-block-end:14px;inset-inline-start:14px;z-index:4;
+  backdrop-filter:blur(6px);background:rgba(10,10,18,.75)}
+.ph-live{color:var(--accent);border-color:rgba(34,211,238,.45)}
+.feat-shot .mini{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.feat:hover .mini{transform:scale(1.04)}
+.feat-body{padding:clamp(26px,3.4vw,42px);display:grid;gap:16px;align-content:center}
+.feat-body h3{font-size:clamp(21px,2.4vw,28px)}
+.feat-body>p{color:var(--muted);font-size:15.5px}
+.feat-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.feat-list li{display:flex;gap:11px;align-items:flex-start;font-size:14.5px;color:#DCDCE8}
+.feat-list svg{width:16px;height:16px;color:var(--accent);flex:none;margin-top:3px}
+.feat .btn{justify-self:start;margin-top:8px}
+.concepts-lead{color:var(--muted);font-size:15.5px;max-width:64ch;margin:0 0 22px}
+</style>
+
+<!-- ============ 2. TRUST STRIP ============ -->
+<section class="section trust" aria-label="Why work with us">
+  <div class="container trust-grid">
+    <article class="trust-card glass lift reveal">
+      <span class="chip"><svg><use href="#i-bolt"/></svg></span>
+      <b data-i18n="trust.1.t">Launch in days, not months</b>
+      <p data-i18n="trust.1.s">We work in short, focused sprints so your site goes live while it still matters.</p>
+    </article>
+    <article class="trust-card glass lift reveal">
+      <span class="chip"><svg><use href="#i-mobile"/></svg></span>
+      <b data-i18n="trust.2.t">Mobile-first, always</b>
+      <p data-i18n="trust.2.s">Designed for the phone first, because that is where your customers actually find you.</p>
+    </article>
+    <article class="trust-card glass lift reveal">
+      <span class="chip"><svg><use href="#i-pen"/></svg></span>
+      <b data-i18n="trust.3.t">Custom design, not recycled</b>
+      <p data-i18n="trust.3.s">Your colours, your photos, your offer — laid out around your business, not a generic theme.</p>
+    </article>
+    <article class="trust-card glass lift reveal">
+      <span class="chip"><svg><use href="#i-headset"/></svg></span>
+      <b data-i18n="trust.4.t">Answers on WhatsApp</b>
+      <p data-i18n="trust.4.s">You talk directly to the person building your site. No tickets, no call centre.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 3. SERVICES ============ -->
+<section class="section" id="services">
+  <div class="glow" style="width:520px;height:520px;background:#7C5CFF;inset-inline-end:-220px;top:10%;opacity:.22"></div>
+  <div class="container">
+    <div class="head-wrap reveal">
+      <p class="eyebrow" data-i18n="services.eyebrow">What we do</p>
+      <h2 class="s-title" data-i18n="services.title">Everything you need to get online properly</h2>
+      <p class="s-sub" data-i18n="services.sub">Five services that cover the whole job — from the first sketch to a live site on your own domain.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc glass lift reveal">
+        <span class="chip"><svg><use href="#i-pen"/></svg></span>
+        <h3 data-i18n="svc.1.t">Custom website design</h3>
+        <p data-i18n="svc.1.s">A site designed from scratch around your brand, your offer and the customers you want to attract.</p>
+      </article>
+      <article class="svc glass lift reveal">
+        <span class="chip"><svg><use href="#i-layers"/></svg></span>
+        <h3 data-i18n="svc.2.t">Template customization</h3>
+        <p data-i18n="svc.2.s">Found a template you like? We adapt it, clean up the code and make it genuinely yours.</p>
+      </article>
+      <article class="svc glass lift reveal">
+        <span class="chip"><svg><use href="#i-cart"/></svg></span>
+        <h3 data-i18n="svc.3.t">Online store or booking</h3>
+        <p data-i18n="svc.3.s">Sell products or take appointments online, with a checkout and calendar that simply work.</p>
+      </article>
+      <article class="svc glass lift reveal">
+        <span class="chip"><svg><use href="#i-refresh"/></svg></span>
+        <h3 data-i18n="svc.4.t">Redesign of an existing site</h3>
+        <p data-i18n="svc.4.s">Keep your content and your reputation. Replace the dated look, the slow pages and the broken mobile layout.</p>
+      </article>
+      <article class="svc glass lift reveal">
+        <span class="chip"><svg><use href="#i-globe"/></svg></span>
+        <h3 data-i18n="svc.5.t">Hosting and domain help</h3>
+        <p data-i18n="svc.5.s">We set up your domain, hosting, professional email and SSL certificate, then hand you the keys with everything documented.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. WORK ============
+     FEATURED CARD = a real, live project.
+       To use a screenshot: delete the <div class="mini">…</div> block and
+       uncomment the <img> line above it.
+       To add a second live project: copy the whole <article class="feat"> block.
+     CONCEPT CARDS = layouts we can build, labelled as concepts, with no fake link.
+       When one becomes a real project, move it up into a "feat" card.
+============================================================= -->
+<section class="section" id="work">
+  <div class="container">
+    <div class="head-wrap reveal">
+      <p class="eyebrow" data-i18n="work.eyebrow">Our work</p>
+      <h2 class="s-title" data-i18n="work.title">Our work so far</h2>
+      <p class="s-sub" data-i18n="work.sub">We are a young studio, so we show you only what is real.</p>
+    </div>
+
+    <!-- ---- Live project ---- -->
+    <article class="feat glass lift reveal" style="--mini-a:#22D3EE;--mini-h:0deg">
+      <div class="feat-shot">
+        <span class="ph ph-live" data-i18n="ph.live">Live project</span>
+        <!-- <img src="work/soulpiercer.jpg" alt="Homepage of soulpiercer.com, a piercing studio in Agadir" loading="lazy" decoding="async" width="900" height="675"> -->
+        <div class="mini" aria-hidden="true">
+          <div class="mini-top"><span class="d"></span><span class="d"></span><span class="p"></span></div>
+          <div class="mini-hero tall"></div>
+          <div class="mini-l" style="width:82%"></div>
+          <div class="mini-l" style="width:56%"></div>
+          <div class="mini-row"><span class="mini-box fill"></span><span class="mini-box"></span><span class="mini-box"></span></div>
+        </div>
+      </div>
+      <div class="feat-body">
+        <h3 data-i18n="feat.t">SOUL Piercing — Agadir</h3>
+        <p data-i18n="feat.s">Our own studio's site, built end to end.</p>
+        <ul class="feat-list">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="feat.f1">Three languages</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="feat.f2">Booking over WhatsApp</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="feat.f3">Price list and gallery</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="feat.f4">Mobile-first</span></li>
+        </ul>
+        <a class="btn btn-primary" href="https://soulpiercer.com" target="_blank" rel="noopener">
+          <span data-i18n="feat.cta">Visit soulpiercer.com</span><svg aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <!-- ---- Concept layouts ---- -->
+    <p class="concepts-lead reveal" data-i18n="work.conceptsLead">And here is what we build for other kinds of business.</p>
+    <div class="work-grid">
+
+      <article class="card-work glass lift reveal" style="--mini-a:#D4AF37;--mini-h:-22deg">
+        <div class="thumb">
+          <span class="ph" data-i18n="ph.sample">Concept layout</span>
+          <div class="mini" aria-hidden="true">
+            <div class="mini-top"><span class="d"></span><span class="d"></span><span class="p"></span></div>
+            <div class="mini-hero"></div>
+            <div class="mini-row two"><span class="mini-box fill"></span><span class="mini-box fill"></span></div>
+            <div class="mini-l" style="width:64%"></div>
+            <div class="mini-l" style="width:40%"></div>
+          </div>
+        </div>
+        <div class="work-meta">
+          <h3 data-i18n="work.2.t">Restaurant &amp; café</h3>
+          <p data-i18n="work.2.s">Digital menu, photo gallery, opening hours and a map that gets people to the door.</p>
+        </div>
+      </article>
+
+      <article class="card-work glass lift reveal" style="--mini-a:#22D3EE;--mini-h:14deg">
+        <div class="thumb">
+          <span class="ph" data-i18n="ph.sample">Concept layout</span>
+          <div class="mini" aria-hidden="true">
+            <div class="mini-top"><span class="d"></span><span class="d"></span><span class="p"></span></div>
+            <div class="mini-hero"></div>
+            <div class="mini-l" style="width:86%"></div>
+            <div class="mini-l" style="width:58%"></div>
+            <div class="mini-row"><span class="mini-box"></span><span class="mini-box fill"></span><span class="mini-box"></span></div>
+          </div>
+        </div>
+        <div class="work-meta">
+          <h3 data-i18n="work.3.t">Clinic &amp; medical practice</h3>
+          <p data-i18n="work.3.s">Treatments, team, practical information and appointment requests in one quiet layout.</p>
+        </div>
+      </article>
+
+      <article class="card-work glass lift reveal" style="--mini-a:#7C5CFF;--mini-h:-42deg">
+        <div class="thumb">
+          <span class="ph" data-i18n="ph.sample">Concept layout</span>
+          <div class="mini" aria-hidden="true">
+            <div class="mini-top"><span class="d"></span><span class="d"></span><span class="p"></span></div>
+            <div class="mini-row"><span class="mini-box fill" style="height:46px"></span><span class="mini-box fill" style="height:46px"></span><span class="mini-box fill" style="height:46px"></span></div>
+            <div class="mini-row"><span class="mini-box" style="height:46px"></span><span class="mini-box" style="height:46px"></span><span class="mini-box" style="height:46px"></span></div>
+            <div class="mini-l" style="width:50%"></div>
+          </div>
+        </div>
+        <div class="work-meta">
+          <h3 data-i18n="work.4.t">Online store</h3>
+          <p data-i18n="work.4.s">Product pages, cart, delivery options and payment, built to be easy to restock yourself.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<style>
+/* ---------- 5. PRICING ---------- */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+@media (max-width:940px){.price-grid{grid-template-columns:1fr;max-width:520px;margin-inline:auto}}
+.plan{padding:32px 28px 30px;display:grid;gap:20px;align-content:start}
+.plan-top{display:grid;gap:8px}
+.plan-name{font-family:var(--font-head);font-size:14px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent)}
+html[dir="rtl"] .plan-name{font-family:var(--font-ar);letter-spacing:0}
+.plan-price{font-family:var(--font-head);font-size:clamp(34px,4.4vw,44px);font-weight:800;letter-spacing:-.03em;
+  display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+html[dir="rtl"] .plan-price{font-family:var(--font-ar);letter-spacing:0}
+.plan-price .cur{font-size:18px;font-weight:600;color:var(--muted)}
+.plan-price .from{font-size:14px;font-weight:600;color:var(--muted);letter-spacing:0}
+.plan-for{color:var(--muted);font-size:14.5px}
+.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.plan li{display:flex;gap:11px;align-items:flex-start;font-size:15px;color:#DCDCE8}
+.plan li svg{width:17px;height:17px;color:var(--accent);flex:none;margin-top:4px}
+.plan--featured{border-color:rgba(124,92,255,.55);
+  background:linear-gradient(170deg,rgba(124,92,255,.14),var(--glass) 42%);
+  box-shadow:0 40px 90px -30px rgba(124,92,255,.5)}
+.plan--featured .plan-name{color:var(--gold)}
+.plan--featured li svg{color:var(--gold)}
+.badge-pop{position:absolute;inset-block-start:0;inset-inline-end:0;background:linear-gradient(120deg,var(--primary-bright),var(--accent));
+  color:#06060B;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  padding:7px 16px;border-end-start-radius:14px}
+html[dir="rtl"] .badge-pop{letter-spacing:0}
+.price-note{margin-top:26px;text-align:center;color:var(--gold);font-weight:600;font-size:15.5px;
+  display:flex;align-items:center;justify-content:center;gap:9px}
+.price-note svg{width:18px;height:18px}
+
+/* ---------- 6. PROCESS ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+.step{padding:28px 24px;display:grid;gap:14px;align-content:start;position:relative}
+.step-n{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-family:var(--font-head);
+  font-size:18px;font-weight:800;color:var(--gold);background:rgba(212,175,55,.10);
+  border:1px solid rgba(212,175,55,.34)}
+.step h3{font-size:18px}
+.step p{color:var(--muted);font-size:15px}
+
+/* ---------- 7. OUR PROMISE ---------- */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:900px){.quotes{grid-template-columns:1fr}}
+.quote{padding:30px 26px;display:grid;gap:15px;align-content:start}
+.quote h3{font-size:18px;line-height:1.35}
+.quote p{color:var(--muted);font-size:15.5px}
+</style>
+
+<!-- ============ 5. PRICING ============ -->
+<section class="section" id="pricing">
+  <div class="glow" style="width:560px;height:560px;background:#7C5CFF;inset-inline-start:-200px;top:20%;opacity:.26"></div>
+  <div class="container">
+    <div class="head-wrap reveal">
+      <p class="eyebrow" data-i18n="pricing.eyebrow">Pricing</p>
+      <h2 class="s-title" data-i18n="pricing.title">Real prices, published openly</h2>
+      <p class="s-sub" data-i18n="pricing.sub">You should not have to request a quote to find out what a website costs. Here is what we charge.</p>
+    </div>
+
+    <div class="price-grid">
+      <article class="plan glass lift reveal">
+        <div class="plan-top">
+          <p class="plan-name" data-i18n="plan.1.name">Starter</p>
+          <p class="plan-price"><span class="from" data-i18n="plan.from">from</span><span data-price="starter">500</span><span class="cur" data-i18n="currency">DH</span></p>
+          <p class="plan-for" data-i18n="plan.1.for">For a business that needs one strong page, online this week.</p>
+        </div>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan.1.f1">One-page website, fully responsive</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan.1.f2">WhatsApp button and contact form</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan.1.f3">Basic SEO: title, description, Google-ready</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan.1.f4">Free hosting setup, domain guidance</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan.1.f5">One round of revisions</span></li>
+        </ul>
+        <a class="btn btn-ghost btn-block js-wa" href="#" data-wa="starter">
+          <svg aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="plan.cta">Start on WhatsApp</span>
+        </a>
+      </article>
+
+      <article class="plan glass lift reveal plan--featured">
+        <span class="badge-pop" data-i18n="plan.popular">Most chosen</span>
+        <div class="plan-top">
+          <p class="plan-name" data-i18n="plan.2.name">Standard</p>
+          <p class="plan-price"><span data-price="standard">1200</span><span class="cur" data-i18n="currency">DH</span></p>
+          <p class="plan-for" data-i18n="plan.2.for">For an established business that needs a complete, credible site.</p>
+        </div>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan.2.f1">Up to 5 pages, custom design</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan.2.f2">Photo gallery and services pages</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan.2.f3">Google Maps, opening hours, reviews block</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan.2.f4">SEO setup and Google Business Profile help</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan.2.f5">Two rounds of revisions</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan.2.f6">30 days of support after launch</span></li>
+        </ul>
+        <a class="btn btn-primary btn-block js-wa" href="#" data-wa="standard">
+          <svg aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="plan.cta">Start on WhatsApp</span>
+        </a>
+      </article>
+
+      <article class="plan glass lift reveal">
+        <div class="plan-top">
+          <p class="plan-name" data-i18n="plan.3.name">Premium</p>
+          <p class="plan-price"><span data-price="premium">2500</span><span class="cur" data-i18n="currency">DH</span></p>
+          <p class="plan-for" data-i18n="plan.3.for">For selling online, taking bookings, or serving customers in several languages.</p>
+        </div>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan.3.f1">Up to 10 pages, premium design</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan.3.f2">Online store or booking system</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan.3.f3">Up to three languages, including Arabic</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan.3.f4">Advanced SEO and visitor analytics</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan.3.f5">Speed tuning and image optimisation</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan.3.f6">Three rounds of revisions, 60 days of support</span></li>
+        </ul>
+        <a class="btn btn-ghost btn-block js-wa" href="#" data-wa="premium">
+          <svg aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="plan.cta">Start on WhatsApp</span>
+        </a>
+      </article>
+    </div>
+
+    <p class="price-note reveal"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pricing.note">Fixed prices. No hidden fees.</span></p>
+  </div>
+</section>
+
+<!-- ============ 6. PROCESS ============ -->
+<section class="section" id="process">
+  <div class="container">
+    <div class="head-wrap reveal">
+      <p class="eyebrow" data-i18n="process.eyebrow">How it works</p>
+      <h2 class="s-title" data-i18n="process.title">Four steps, no jargon</h2>
+      <p class="s-sub" data-i18n="process.sub">You always know what happens next and what we need from you.</p>
+    </div>
+    <div class="steps">
+      <article class="step glass lift reveal">
+        <span class="step-n">1</span>
+        <h3 data-i18n="step.1.t">Message us</h3>
+        <p data-i18n="step.1.s">Tell us about your business on WhatsApp. We reply with a plan and a fixed price, no forms to fill in.</p>
+      </article>
+      <article class="step glass lift reveal">
+        <span class="step-n">2</span>
+        <h3 data-i18n="step.2.t">Design preview</h3>
+        <p data-i18n="step.2.s">You see a real preview of your homepage before committing to the full build.</p>
+      </article>
+      <article class="step glass lift reveal">
+        <span class="step-n">3</span>
+        <h3 data-i18n="step.3.t">Build and revisions</h3>
+        <p data-i18n="step.3.s">We build every page, then adjust the text, images and colours until it feels like you.</p>
+      </article>
+      <article class="step glass lift reveal">
+        <span class="step-n">4</span>
+        <h3 data-i18n="step.4.t">Launch</h3>
+        <p data-i18n="step.4.s">We publish on your own domain, connect your email, and show you how to update it yourself.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. OUR PROMISE ============
+     Honest stand-in while there are no client reviews yet.
+     When you have 2-3 real ones, keep the card shape and swap each
+     <h3>/<p> pair for the client's own words plus their name and business.
+============================================================= -->
+<section class="section" id="promise">
+  <div class="container">
+    <div class="head-wrap reveal">
+      <p class="eyebrow" data-i18n="promise.eyebrow">Our promise</p>
+      <h2 class="s-title" data-i18n="promise.title">What you get, in writing</h2>
+      <p class="s-sub" data-i18n="promise.sub">Instead of someone else's words, here is what we commit to.</p>
+    </div>
+    <div class="quotes">
+      <article class="quote glass lift reveal">
+        <span class="chip"><svg><use href="#i-check"/></svg></span>
+        <h3 data-i18n="promise.1.t">The price we agree is the price you pay</h3>
+        <p data-i18n="promise.1.s">Agreed on WhatsApp before anything starts, and written on the invoice.</p>
+      </article>
+      <article class="quote glass lift reveal">
+        <span class="chip"><svg><use href="#i-globe"/></svg></span>
+        <h3 data-i18n="promise.2.t">You own everything</h3>
+        <p data-i18n="promise.2.s">The domain is registered in your name and every access is handed to you at launch.</p>
+      </article>
+      <article class="quote glass lift reveal">
+        <span class="chip"><svg><use href="#i-headset"/></svg></span>
+        <h3 data-i18n="promise.3.t">Free fixes after launch</h3>
+        <p data-i18n="promise.3.s">Thirty days on Standard, sixty on Premium.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ---------- 8. FAQ ---------- */
+.faq{max-width:860px;margin-inline:auto;display:grid;gap:12px}
+.ac{overflow:hidden}
+.ac-btn{all:unset;display:flex;align-items:center;gap:16px;width:100%;box-sizing:border-box;
+  cursor:pointer;padding:22px 24px;font-family:var(--font-head);font-size:17px;font-weight:600;
+  color:var(--text);line-height:1.4}
+html[dir="rtl"] .ac-btn{font-family:var(--font-ar)}
+.ac-btn:hover{background:rgba(245,245,250,.04)}
+.ac-btn:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.ac-btn span{flex:1;text-align:start}
+.ac-btn svg{width:22px;height:22px;flex:none;color:var(--accent);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.ac-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.ac-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .36s cubic-bezier(.2,.8,.2,1)}
+.ac-panel[data-open="true"]{grid-template-rows:1fr}
+.ac-panel>div{overflow:hidden}
+.ac-panel p{padding:0 24px 24px;color:var(--muted);font-size:15.5px;max-width:70ch}
+
+/* ---------- 9. FINAL CTA + CONTACT ---------- */
+.cta-wrap{position:relative;padding:clamp(34px,5vw,60px);border-radius:28px;overflow:hidden;
+  background:linear-gradient(150deg,rgba(124,92,255,.22),rgba(34,211,238,.09) 55%,rgba(212,175,55,.08));
+  border:1px solid rgba(124,92,255,.38);box-shadow:0 50px 100px -40px rgba(124,92,255,.5)}
+.cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,4vw,56px);align-items:start;position:relative;z-index:2}
+@media (max-width:900px){.cta-grid{grid-template-columns:1fr}}
+.cta-grid h2{font-size:clamp(27px,3.8vw,40px)}
+.cta-grid .s-sub{margin-top:14px}
+.contact-list{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.contact-list li{display:flex;align-items:center;gap:13px;font-size:15.5px}
+.contact-list .chip{width:40px;height:40px;border-radius:12px}
+.contact-list .chip svg{width:19px;height:19px}
+.contact-list a{font-weight:600;border-bottom:1px solid rgba(34,211,238,.45);direction:ltr;unicode-bidi:embed}
+.contact-list a:hover{color:var(--accent)}
+form{display:grid;gap:16px}
+.field{display:grid;gap:8px}
+label{font-size:14px;font-weight:600;color:#D4D5E2}
+input,textarea{font-family:inherit;font-size:16px;color:var(--text);background:rgba(7,7,12,.55);
+  border:1px solid var(--line-strong);border-radius:13px;padding:14px 16px;width:100%;box-sizing:border-box;
+  transition:border-color .22s,box-shadow .22s}
+textarea{resize:vertical;min-height:122px;line-height:1.6}
+input::placeholder,textarea::placeholder{color:#737688}
+input:focus,textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px rgba(124,92,255,.22)}
+.form-hint{font-size:13px;color:var(--muted)}
+
+/* ---------- 10. FOOTER ---------- */
+footer.ft{border-top:1px solid var(--line);padding-block:48px 40px;margin-top:clamp(70px,9vw,120px);position:relative;z-index:2}
+.ft-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
+@media (max-width:760px){.ft-grid{grid-template-columns:1fr 1fr;gap:28px}.ft-brand{grid-column:1/-1}}
+.ft p{color:var(--muted);font-size:14.5px;margin-top:14px;max-width:38ch}
+.ft h4{font-size:13px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+html[dir="rtl"] .ft h4{letter-spacing:0}
+.ft ul{list-style:none;padding:0;margin:0;display:grid;gap:11px}
+.ft ul a{font-size:14.5px;color:#D4D5E2}
+.ft ul a:hover{color:var(--accent)}
+.ft-bottom{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);display:flex;
+  flex-wrap:wrap;gap:12px;justify-content:space-between;color:var(--muted);font-size:13.5px}
+
+/* ---------- FLOATING WHATSAPP BUTTON (mirrors in RTL) ---------- */
+.fab{position:fixed;inset-inline-end:clamp(16px,3vw,28px);inset-block-end:clamp(16px,3vw,28px);z-index:120;
+  display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border-radius:999px;
+  background:linear-gradient(120deg,var(--primary-bright),var(--accent));color:#06060B;
+  font-weight:700;font-size:15px;box-shadow:0 16px 40px -12px rgba(34,211,238,.75);
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.fab:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 24px 54px -14px rgba(124,92,255,.85)}
+.fab svg{width:22px;height:22px}
+.fab::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid rgba(34,211,238,.6);
+  animation:ping 2.6s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(1.4);opacity:0}}
+@media (max-width:560px){.fab span{display:none}.fab{padding:16px;border-radius:50%}}
+</style>
+
+<!-- ============ 8. FAQ ============ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="head-wrap reveal" style="text-align:center;margin-inline:auto">
+      <p class="eyebrow" data-i18n="faq.eyebrow">Questions</p>
+      <h2 class="s-title" data-i18n="faq.title">Answers before you ask</h2>
+    </div>
+    <div class="faq">
+      <div class="ac glass reveal">
+        <button class="ac-btn" type="button" id="q1" aria-expanded="false" aria-controls="p1">
+          <span data-i18n="faq.1.q">How long does a website take?</span>
+          <svg aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="ac-panel" id="p1" role="region" aria-labelledby="q1" data-open="false">
+          <div><p data-i18n="faq.1.a">A one-page site is usually ready in two to four days. A five-page site takes about a week once we have your text and photos. The honest bottleneck is almost always content, not code — so if you send everything at the start, it goes faster.</p></div>
+        </div>
+      </div>
+      <div class="ac glass reveal">
+        <button class="ac-btn" type="button" id="q2" aria-expanded="false" aria-controls="p2">
+          <span data-i18n="faq.2.q">How many revisions do I get?</span>
+          <svg aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="ac-panel" id="p2" role="region" aria-labelledby="q2" data-open="false">
+          <div><p data-i18n="faq.2.a">One round on Starter, two on Standard, three on Premium. A round means you send all your comments together and we apply them. Small fixes — a typo, a wrong phone number — are always free, and never counted as a round.</p></div>
+        </div>
+      </div>
+      <div class="ac glass reveal">
+        <button class="ac-btn" type="button" id="q3" aria-expanded="false" aria-controls="p3">
+          <span data-i18n="faq.3.q">Do you handle the domain and hosting?</span>
+          <svg aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="ac-panel" id="p3" role="region" aria-labelledby="q3" data-open="false">
+          <div><p data-i18n="faq.3.a">Yes. We set up hosting and connect your domain, and for most small sites the hosting itself is free. The domain is bought in your own name and paid at the registrar's price — you own it, not us. If you already have a domain or a host, we work with what you have.</p></div>
+        </div>
+      </div>
+      <div class="ac glass reveal">
+        <button class="ac-btn" type="button" id="q4" aria-expanded="false" aria-controls="p4">
+          <span data-i18n="faq.4.q">How does payment work?</span>
+          <svg aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="ac-panel" id="p4" role="region" aria-labelledby="q4" data-open="false">
+          <div><p data-i18n="faq.4.a">Half to start, half when the site goes live. The price we agree on WhatsApp is the price on the invoice. Local clients can pay by bank transfer or cash; international clients by bank or online transfer.</p></div>
+        </div>
+      </div>
+      <div class="ac glass reveal">
+        <button class="ac-btn" type="button" id="q5" aria-expanded="false" aria-controls="p5">
+          <span data-i18n="faq.5.q">What support do I get after launch?</span>
+          <svg aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="ac-panel" id="p5" role="region" aria-labelledby="q5" data-open="false">
+          <div><p data-i18n="faq.5.a">Thirty days of free fixes on Standard, sixty on Premium — anything broken, we repair it. After that you can ask for changes one by one, or take a small monthly plan if you want regular updates. You will never be locked in: the site is yours and we hand over every access.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. FINAL CTA + CONTACT ============ -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="cta-wrap reveal">
+      <div class="glow" style="width:420px;height:420px;background:#22D3EE;inset-inline-end:-120px;inset-block-end:-180px;opacity:.3"></div>
+      <div class="cta-grid">
+        <div>
+          <p class="eyebrow" data-i18n="contact.eyebrow">Let's talk</p>
+          <h2 data-i18n="contact.title">Tell us about your business</h2>
+          <p class="s-sub" data-i18n="contact.sub">Send one message with what you do and what you need. You will get a straight answer with a fixed price — usually the same day.</p>
+          <a class="btn btn-primary js-wa" href="#" data-wa="general" style="margin-top:28px">
+            <svg aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="cta.whatsapp">Chat on WhatsApp</span>
+          </a>
+          <ul class="contact-list">
+            <li><span class="chip"><svg aria-hidden="true"><use href="#i-mobile"/></svg></span>
+              <a href="tel:+212617701634">+212 617 701 634</a></li>
+            <li><span class="chip"><svg aria-hidden="true"><use href="#i-globe"/></svg></span>
+              <span data-i18n="contact.loc">Morocco — serving local and international clients</span></li>
+          </ul>
+        </div>
+
+        <!-- This form does not send email. On submit it opens WhatsApp with the message prefilled. -->
+        <form id="wa-form" novalidate>
+          <div class="field">
+            <label for="f-name" data-i18n="form.name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required
+                   data-i18n-ph="form.namePh" placeholder="e.g. Yassine, Salon Lumière">
+          </div>
+          <div class="field">
+            <label for="f-msg" data-i18n="form.msg">What do you need?</label>
+            <textarea id="f-msg" name="message" required
+                      data-i18n-ph="form.msgPh" placeholder="I run a hair salon in Agadir and I need a simple site with my services and prices."></textarea>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">
+            <svg aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="form.send">Send on WhatsApp</span>
+          </button>
+          <p class="form-hint" data-i18n="form.hint">This opens WhatsApp with your message already written. Nothing is sent until you press send there.</p>
+          <p class="form-hint" id="form-error" role="status" aria-live="polite" style="color:#FFB4B4"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ 10. FOOTER ============ -->
+<footer class="ft">
+  <div class="container">
+    <div class="ft-grid">
+      <div class="ft-brand">
+        <a class="logo" href="#top">
+          <span class="logo-mark" aria-hidden="true"><svg><use href="#i-sparkle"/></svg></span>
+          <span class="logo-words"><b>SOUL</b> <span>WEB AGENCY</span></span>
+        </a>
+        <p data-i18n="footer.about">We design, build and customize websites for small businesses and entrepreneurs — in Morocco and beyond.</p>
+      </div>
+      <div>
+        <h4 data-i18n="footer.explore">Explore</h4>
+        <ul>
+          <li><a href="#services" data-i18n="nav.services">Services</a></li>
+          <li><a href="#work" data-i18n="nav.work">Work</a></li>
+          <li><a href="#pricing" data-i18n="nav.pricing">Pricing</a></li>
+          <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer.contact">Contact</h4>
+        <ul>
+          <li><a class="js-wa" href="#" data-wa="general" data-i18n="cta.whatsappShort">WhatsApp</a></li>
+          <li><a href="tel:+212617701634" style="direction:ltr;unicode-bidi:embed">+212 617 701 634</a></li>
+          <li><span style="color:var(--muted)" data-i18n="footer.hours">Replies every day, 9:00 – 21:00</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span>© <span id="year">2026</span> Soul Web Agency. <span data-i18n="footer.rights">All rights reserved.</span></span>
+      <span data-i18n="footer.made">Designed and built in Morocco.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="fab js-wa" href="#" data-wa="general" data-i18n-aria="cta.whatsapp" aria-label="Chat on WhatsApp">
+  <svg aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="cta.whatsappShort">WhatsApp</span>
+</a>
+
+<!-- Structured data for local search. Replace url, image and address details. -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"ProfessionalService",
+  "name":"Soul Web Agency",
+  "description":"Web agency that designs, builds and customizes professional websites for small businesses and entrepreneurs.",
+  "url":"https://REPLACE-WITH-YOUR-DOMAIN.com/",
+  "image":"https://REPLACE-WITH-YOUR-DOMAIN.com/og-image.jpg",
+  "telephone":"+212617701634",
+  "priceRange":"500 MAD - 2500 MAD",
+  "currenciesAccepted":"MAD",
+  "address":{"@type":"PostalAddress","addressLocality":"REPLACE-WITH-YOUR-CITY","addressCountry":"MA"},
+  "areaServed":[{"@type":"Country","name":"Morocco"},{"@type":"Place","name":"Worldwide"}],
+  "knowsLanguage":["en","fr","ar"],
+  "sameAs":["https://REPLACE-WITH-YOUR-INSTAGRAM","https://REPLACE-WITH-YOUR-FACEBOOK"],
+  "makesOffer":[
+    {"@type":"Offer","name":"Starter website","price":"500","priceCurrency":"MAD"},
+    {"@type":"Offer","name":"Standard website","price":"1200","priceCurrency":"MAD"},
+    {"@type":"Offer","name":"Premium website","price":"2500","priceCurrency":"MAD"}
+  ]
+}
+</script>
+
+<script>
+/* ================================================================
+   SOUL WEB AGENCY — site logic
+   1. CONFIG      → phone number and prices (edit these)
+   2. TRANSLATIONS→ every line of text, in EN / FR / AR
+   3. Behaviour   → language, menu, accordion, reveals, WhatsApp form
+   ================================================================ */
+(function () {
+  'use strict';
+
+  /* ---------------------------------------------------------------
+     1. CONFIG — the only numbers you normally need to change
+     --------------------------------------------------------------- */
+  var WHATSAPP_NUMBER = '212617701634';   // international format, no "+" and no spaces
+  var PRICE_STARTER   = 500;              // DH — shown as "from 500 DH"
+  var PRICE_STANDARD  = 1200;             // DH — sample value, change to your real price
+  var PRICE_PREMIUM   = 2500;             // DH — sample value, change to your real price
+
+  var PRICES = { starter: PRICE_STARTER, standard: PRICE_STANDARD, premium: PRICE_PREMIUM };
+
+  /* ---------------------------------------------------------------
+     2. TRANSLATIONS — {price} is replaced by the matching price
+     --------------------------------------------------------------- */
+  var T = {
+    en: {
+      _dir: 'ltr', _locale: 'en-US',
+      _title: 'Soul Web Agency — Professional websites for small businesses',
+      _desc: 'Soul Web Agency designs, builds and customizes fast, mobile-first websites for small businesses and entrepreneurs. Fixed, transparent prices from 500 DH. Based in Morocco, working worldwide.',
+      _wa: {
+        general:  'Hello Soul Web Agency, I would like a website',
+        starter:  'Hello Soul Web Agency, I am interested in the Starter plan ({price} DH). I would like a website.',
+        standard: 'Hello Soul Web Agency, I am interested in the Standard plan ({price} DH). I would like a website.',
+        premium:  'Hello Soul Web Agency, I am interested in the Premium plan ({price} DH). I would like a website.',
+        form:     'Hello Soul Web Agency, my name is {name}. {message}'
+      },
+      'skip': 'Skip to main content',
+      'nav.services': 'Services', 'nav.work': 'Work', 'nav.pricing': 'Pricing',
+      'nav.process': 'Process', 'nav.faq': 'FAQ', 'nav.contact': 'Contact',
+      'cta.whatsapp': 'Chat on WhatsApp', 'cta.whatsappShort': 'WhatsApp',
+      'cta.work': 'View our work',
+      'hero.badge': 'Based in Morocco — working with clients worldwide',
+      'hero.title': 'Websites that make your business <span class="hl">unforgettable</span>',
+      'hero.sub': 'Custom, fast, mobile-first websites for small businesses — designed in days, at a fixed price you know before we start.',
+      'hero.note': 'Fixed prices from {starter} DH. No hidden fees, no surprise invoices.',
+      'hero.float.t': 'Looks right on every phone', 'hero.float.s': 'Tested on real devices',
+      'trust.1.t': 'Launch in days, not months',
+      'trust.1.s': 'We work in short, focused sprints so your site goes live while it still matters.',
+      'trust.2.t': 'Mobile-first, always',
+      'trust.2.s': 'Designed for the phone first, because that is where your customers actually find you.',
+      'trust.3.t': 'Custom design, not recycled',
+      'trust.3.s': 'Your colours, your photos, your offer — laid out around your business, not a generic theme.',
+      'trust.4.t': 'Answers on WhatsApp',
+      'trust.4.s': 'You talk directly to the person building your site. No tickets, no call centre.',
+      'services.eyebrow': 'What we do',
+      'services.title': 'Everything you need to get online properly',
+      'services.sub': 'Five services that cover the whole job — from the first sketch to a live site on your own domain.',
+      'svc.1.t': 'Custom website design',
+      'svc.1.s': 'A site designed from scratch around your brand, your offer and the customers you want to attract.',
+      'svc.2.t': 'Template customization',
+      'svc.2.s': 'Found a template you like? We adapt it, clean up the code and make it genuinely yours.',
+      'svc.3.t': 'Online store or booking',
+      'svc.3.s': 'Sell products or take appointments online, with a checkout and calendar that simply work.',
+      'svc.4.t': 'Redesign of an existing site',
+      'svc.4.s': 'Keep your content and your reputation. Replace the dated look, the slow pages and the broken mobile layout.',
+      'svc.5.t': 'Hosting and domain help',
+      'svc.5.s': 'We set up your domain, hosting, professional email and SSL certificate, then hand you the keys with everything documented.',
+      'work.eyebrow': 'Our work',
+      'work.sub': 'We are a young studio, so we show you only what is real: one live site we built end to end, and the layouts we build for other kinds of business.',
+      'ph.sample': 'Concept layout',
+      'work.title': 'Our work so far',
+      'ph.live': 'Live project',
+      'feat.t': 'SOUL Piercing — Agadir',
+      'feat.s': 'Our own studio’s website, built end to end — and the reason we started this agency. Three languages, a booking form confirmed over WhatsApp, a full price list, a gallery and written aftercare guides.',
+      'feat.f1': 'French, English and Arabic, with right-to-left layout',
+      'feat.f2': 'Booking form confirmed over WhatsApp',
+      'feat.f3': 'Price list, gallery and aftercare guides',
+      'feat.f4': 'Built mobile-first, loads fast on 4G',
+      'feat.cta': 'Visit soulpiercer.com',
+      'work.conceptsLead': 'And here is what we build for other kinds of business. These are concept layouts, not client projects — each one is replaced by a real screenshot as we launch it.',
+      'promise.eyebrow': 'Our promise',
+      'promise.title': 'What you get, in writing',
+      'promise.sub': 'We are new enough that we do not have client reviews to show you yet. So instead of someone else’s words, here is exactly what we commit to — and you can hold us to it on WhatsApp.',
+      'promise.1.t': 'The price we agree is the price you pay',
+      'promise.1.s': 'Agreed on WhatsApp before anything starts, and written on the invoice. Nothing is added later.',
+      'promise.2.t': 'You own everything',
+      'promise.2.s': 'The domain is registered in your name, and every login and access is handed to you at launch. You are never locked in.',
+      'promise.3.t': 'Free fixes after launch',
+      'promise.3.s': 'Thirty days on Standard, sixty on Premium. If something breaks, we repair it at no cost.',
+      'work.2.t': 'Restaurant & café', 'work.2.s': 'Digital menu, photo gallery, opening hours and a map that gets people to the door.',
+      'work.3.t': 'Clinic & medical practice', 'work.3.s': 'Treatments, team, practical information and appointment requests in one quiet layout.',
+      'work.4.t': 'Online store', 'work.4.s': 'Product pages, cart, delivery options and payment, built to be easy to restock yourself.',
+      'pricing.eyebrow': 'Pricing', 'pricing.title': 'Real prices, published openly',
+      'pricing.sub': 'You should not have to request a quote to find out what a website costs. Here is what we charge.',
+      'pricing.note': 'Fixed prices. No hidden fees.',
+      'plan.from': 'from', 'currency': 'DH', 'plan.popular': 'Most chosen', 'plan.cta': 'Start on WhatsApp',
+      'plan.1.name': 'Starter', 'plan.1.for': 'For a business that needs one strong page, online this week.',
+      'plan.1.f1': 'One-page website, fully responsive',
+      'plan.1.f2': 'WhatsApp button and contact form',
+      'plan.1.f3': 'Basic SEO: title, description, Google-ready',
+      'plan.1.f4': 'Free hosting setup, domain guidance',
+      'plan.1.f5': 'One round of revisions',
+      'plan.2.name': 'Standard', 'plan.2.for': 'For an established business that needs a complete, credible site.',
+      'plan.2.f1': 'Up to 5 pages, custom design',
+      'plan.2.f2': 'Photo gallery and services pages',
+      'plan.2.f3': 'Google Maps, opening hours, reviews block',
+      'plan.2.f4': 'SEO setup and Google Business Profile help',
+      'plan.2.f5': 'Two rounds of revisions',
+      'plan.2.f6': '30 days of support after launch',
+      'plan.3.name': 'Premium', 'plan.3.for': 'For selling online, taking bookings, or serving customers in several languages.',
+      'plan.3.f1': 'Up to 10 pages, premium design',
+      'plan.3.f2': 'Online store or booking system',
+      'plan.3.f3': 'Up to three languages, including Arabic',
+      'plan.3.f4': 'Advanced SEO and visitor analytics',
+      'plan.3.f5': 'Speed tuning and image optimisation',
+      'plan.3.f6': 'Three rounds of revisions, 60 days of support',
+      'process.eyebrow': 'How it works', 'process.title': 'Four steps, no jargon',
+      'process.sub': 'You always know what happens next and what we need from you.',
+      'step.1.t': 'Message us', 'step.1.s': 'Tell us about your business on WhatsApp. We reply with a plan and a fixed price, no forms to fill in.',
+      'step.2.t': 'Design preview', 'step.2.s': 'You see a real preview of your homepage before committing to the full build.',
+      'step.3.t': 'Build and revisions', 'step.3.s': 'We build every page, then adjust the text, images and colours until it feels like you.',
+      'step.4.t': 'Launch', 'step.4.s': 'We publish on your own domain, connect your email, and show you how to update it yourself.',
+      'faq.eyebrow': 'Questions', 'faq.title': 'Answers before you ask',
+      'faq.1.q': 'How long does a website take?',
+      'faq.1.a': 'A one-page site is usually ready in two to four days. A five-page site takes about a week once we have your text and photos. The honest bottleneck is almost always content, not code — so if you send everything at the start, it goes faster.',
+      'faq.2.q': 'How many revisions do I get?',
+      'faq.2.a': 'One round on Starter, two on Standard, three on Premium. A round means you send all your comments together and we apply them. Small fixes — a typo, a wrong phone number — are always free, and never counted as a round.',
+      'faq.3.q': 'Do you handle the domain and hosting?',
+      'faq.3.a': 'Yes. We set up hosting and connect your domain, and for most small sites the hosting itself is free. The domain is bought in your own name and paid at the registrar’s price — you own it, not us. If you already have a domain or a host, we work with what you have.',
+      'faq.4.q': 'How does payment work?',
+      'faq.4.a': 'Half to start, half when the site goes live. The price we agree on WhatsApp is the price on the invoice. Local clients can pay by bank transfer or cash; international clients by bank or online transfer.',
+      'faq.5.q': 'What support do I get after launch?',
+      'faq.5.a': 'Thirty days of free fixes on Standard, sixty on Premium — anything broken, we repair it. After that you can ask for changes one by one, or take a small monthly plan if you want regular updates. You will never be locked in: the site is yours and we hand over every access.',
+      'contact.eyebrow': 'Let’s talk', 'contact.title': 'Tell us about your business',
+      'contact.sub': 'Send one message with what you do and what you need. You will get a straight answer with a fixed price — usually the same day.',
+      'contact.loc': 'Morocco — serving local and international clients',
+      'form.name': 'Your name', 'form.namePh': 'e.g. Yassine, Salon Lumière',
+      'form.msg': 'What do you need?',
+      'form.msgPh': 'I run a hair salon in Agadir and I need a simple site with my services and prices.',
+      'form.send': 'Send on WhatsApp',
+      'form.hint': 'This opens WhatsApp with your message already written. Nothing is sent until you press send there.',
+      'form.err': 'Please add your name and your message.',
+      'footer.about': 'We design, build and customize websites for small businesses and entrepreneurs — in Morocco and beyond.',
+      'footer.explore': 'Explore', 'footer.contact': 'Contact',
+      'footer.hours': 'Replies every day, 9:00 – 21:00',
+      'footer.rights': 'All rights reserved.', 'footer.made': 'Designed and built in Morocco.'
+    },
+
+    fr: {
+      _dir: 'ltr', _locale: 'fr-FR',
+      _title: 'Soul Web Agency — Sites web professionnels pour petites entreprises',
+      _desc: 'Soul Web Agency conçoit, développe et personnalise des sites web rapides et pensés pour le mobile, destinés aux petites entreprises et aux indépendants. Prix fixes et transparents à partir de 500 DH. Basés au Maroc, clients dans le monde entier.',
+      _wa: {
+        general:  'Bonjour Soul Web Agency, je souhaite un site web.',
+        starter:  'Bonjour Soul Web Agency, je suis intéressé par la formule Starter ({price} DH). Je souhaite un site web.',
+        standard: 'Bonjour Soul Web Agency, je suis intéressé par la formule Standard ({price} DH). Je souhaite un site web.',
+        premium:  'Bonjour Soul Web Agency, je suis intéressé par la formule Premium ({price} DH). Je souhaite un site web.',
+        form:     'Bonjour Soul Web Agency, je m’appelle {name}. {message}'
+      },
+      'skip': 'Aller au contenu principal',
+      'nav.services': 'Services', 'nav.work': 'Réalisations', 'nav.pricing': 'Tarifs',
+      'nav.process': 'Méthode', 'nav.faq': 'FAQ', 'nav.contact': 'Contact',
+      'cta.whatsapp': 'Discuter sur WhatsApp', 'cta.whatsappShort': 'WhatsApp',
+      'cta.work': 'Voir nos réalisations',
+      'hero.badge': 'Basés au Maroc — clients locaux et internationaux',
+      'hero.title': 'Des sites web qui rendent votre entreprise <span class="hl">inoubliable</span>',
+      'hero.sub': 'Des sites sur mesure, rapides et pensés pour le mobile, pour les petites entreprises — conçus en quelques jours, à un prix fixe connu avant de commencer.',
+      'hero.note': 'Prix fixes à partir de {starter} DH. Aucun frais caché, aucune facture surprise.',
+      'hero.float.t': 'Impeccable sur chaque téléphone', 'hero.float.s': 'Testé sur de vrais appareils',
+      'trust.1.t': 'En ligne en jours, pas en mois',
+      'trust.1.s': 'Nous travaillons par sprints courts pour que votre site soit en ligne quand cela compte encore.',
+      'trust.2.t': 'Le mobile d’abord, toujours',
+      'trust.2.s': 'Conçu d’abord pour le téléphone, car c’est là que vos clients vous trouvent vraiment.',
+      'trust.3.t': 'Un design sur mesure, jamais recyclé',
+      'trust.3.s': 'Vos couleurs, vos photos, votre offre — une mise en page construite autour de votre activité, pas d’un thème générique.',
+      'trust.4.t': 'Des réponses sur WhatsApp',
+      'trust.4.s': 'Vous parlez directement à la personne qui construit votre site. Pas de tickets, pas de centre d’appels.',
+      'services.eyebrow': 'Nos services',
+      'services.title': 'Tout ce qu’il faut pour être vraiment en ligne',
+      'services.sub': 'Cinq services qui couvrent l’ensemble du travail — du premier croquis au site en ligne sur votre propre domaine.',
+      'svc.1.t': 'Création de site sur mesure',
+      'svc.1.s': 'Un site conçu de zéro autour de votre marque, de votre offre et des clients que vous visez.',
+      'svc.2.t': 'Personnalisation de template',
+      'svc.2.s': 'Vous avez trouvé un template qui vous plaît ? Nous l’adaptons, nettoyons le code et le rendons vraiment vôtre.',
+      'svc.3.t': 'Boutique en ligne ou réservations',
+      'svc.3.s': 'Vendez vos produits ou prenez des rendez-vous en ligne, avec un paiement et un agenda qui fonctionnent simplement.',
+      'svc.4.t': 'Refonte d’un site existant',
+      'svc.4.s': 'Gardez votre contenu et votre réputation. Remplacez le design dépassé, les pages lentes et le mobile cassé.',
+      'svc.5.t': 'Nom de domaine et hébergement',
+      'svc.5.s': 'Nous configurons votre domaine, votre hébergement, votre e-mail professionnel et votre certificat SSL, puis nous vous remettons les clés avec tout documenté.',
+      'work.eyebrow': 'Nos réalisations',
+      'work.sub': 'Nous sommes un jeune studio, alors nous ne montrons que ce qui existe vraiment : un site en ligne que nous avons réalisé de A à Z, et les mises en page que nous construisons pour d’autres types d’activité.',
+      'ph.sample': 'Mise en page de démonstration',
+      'work.title': 'Où nous en sommes',
+      'ph.live': 'Projet en ligne',
+      'feat.t': 'SOUL Piercing — Agadir',
+      'feat.s': 'Le site de notre propre studio, réalisé de A à Z — et la raison pour laquelle cette agence existe. Trois langues, un formulaire de réservation confirmé sur WhatsApp, une grille tarifaire complète, une galerie et des guides de cicatrisation.',
+      'feat.f1': 'Français, anglais et arabe, avec mise en page de droite à gauche',
+      'feat.f2': 'Formulaire de réservation confirmé sur WhatsApp',
+      'feat.f3': 'Tarifs, galerie et guides de cicatrisation',
+      'feat.f4': 'Pensé mobile d’abord, rapide en 4G',
+      'feat.cta': 'Voir soulpiercer.com',
+      'work.conceptsLead': 'Et voici ce que nous construisons pour d’autres types d’activité. Ce sont des mises en page de démonstration, pas des projets clients — chacune sera remplacée par une vraie capture dès sa mise en ligne.',
+      'promise.eyebrow': 'Notre engagement',
+      'promise.title': 'Ce que vous obtenez, par écrit',
+      'promise.sub': 'Nous sommes assez récents pour ne pas encore avoir d’avis clients à vous montrer. Alors, plutôt que les mots de quelqu’un d’autre, voici précisément ce à quoi nous nous engageons — et vous pouvez nous le rappeler sur WhatsApp.',
+      'promise.1.t': 'Le prix convenu est le prix payé',
+      'promise.1.s': 'Convenu sur WhatsApp avant de commencer, et inscrit sur la facture. Rien n’est ajouté ensuite.',
+      'promise.2.t': 'Tout vous appartient',
+      'promise.2.s': 'Le domaine est enregistré à votre nom, et tous les accès vous sont remis à la mise en ligne. Vous n’êtes jamais prisonnier.',
+      'promise.3.t': 'Corrections gratuites après la mise en ligne',
+      'promise.3.s': 'Trente jours avec Standard, soixante avec Premium. Si quelque chose casse, nous le réparons sans frais.',
+      'work.2.t': 'Restaurant & café', 'work.2.s': 'Menu numérique, galerie photo, horaires et une carte qui amène les clients jusqu’à la porte.',
+      'work.3.t': 'Clinique & cabinet médical', 'work.3.s': 'Soins, équipe, informations pratiques et demandes de rendez-vous dans une mise en page sobre.',
+      'work.4.t': 'Boutique en ligne', 'work.4.s': 'Fiches produits, panier, livraison et paiement, conçus pour que vous puissiez réapprovisionner vous-même.',
+      'pricing.eyebrow': 'Tarifs', 'pricing.title': 'De vrais prix, affichés ouvertement',
+      'pricing.sub': 'Vous ne devriez pas avoir à demander un devis pour savoir ce que coûte un site. Voici nos tarifs.',
+      'pricing.note': 'Prix fixes. Aucun frais caché.',
+      'plan.from': 'à partir de', 'currency': 'DH', 'plan.popular': 'Le plus choisi', 'plan.cta': 'Commencer sur WhatsApp',
+      'plan.1.name': 'Starter', 'plan.1.for': 'Pour une entreprise qui a besoin d’une page forte, en ligne cette semaine.',
+      'plan.1.f1': 'Site d’une page, entièrement responsive',
+      'plan.1.f2': 'Bouton WhatsApp et formulaire de contact',
+      'plan.1.f3': 'SEO de base : titre, description, prêt pour Google',
+      'plan.1.f4': 'Hébergement configuré gratuitement, accompagnement domaine',
+      'plan.1.f5': 'Un cycle de modifications',
+      'plan.2.name': 'Standard', 'plan.2.for': 'Pour une entreprise établie qui a besoin d’un site complet et crédible.',
+      'plan.2.f1': 'Jusqu’à 5 pages, design sur mesure',
+      'plan.2.f2': 'Galerie photo et pages de prestations',
+      'plan.2.f3': 'Google Maps, horaires, bloc d’avis',
+      'plan.2.f4': 'Configuration SEO et aide pour la fiche Google',
+      'plan.2.f5': 'Deux cycles de modifications',
+      'plan.2.f6': '30 jours de support après la mise en ligne',
+      'plan.3.name': 'Premium', 'plan.3.for': 'Pour vendre en ligne, prendre des réservations ou servir vos clients en plusieurs langues.',
+      'plan.3.f1': 'Jusqu’à 10 pages, design premium',
+      'plan.3.f2': 'Boutique en ligne ou système de réservation',
+      'plan.3.f3': 'Jusqu’à trois langues, arabe inclus',
+      'plan.3.f4': 'SEO avancé et statistiques de visites',
+      'plan.3.f5': 'Optimisation de la vitesse et des images',
+      'plan.3.f6': 'Trois cycles de modifications, 60 jours de support',
+      'process.eyebrow': 'Comment ça marche', 'process.title': 'Quatre étapes, sans jargon',
+      'process.sub': 'Vous savez toujours ce qui vient ensuite et ce que nous attendons de vous.',
+      'step.1.t': 'Écrivez-nous', 'step.1.s': 'Parlez-nous de votre activité sur WhatsApp. Nous répondons avec un plan et un prix fixe, sans formulaire à remplir.',
+      'step.2.t': 'Aperçu du design', 'step.2.s': 'Vous voyez un véritable aperçu de votre page d’accueil avant de vous engager sur l’ensemble.',
+      'step.3.t': 'Développement et modifications', 'step.3.s': 'Nous construisons chaque page, puis ajustons les textes, les images et les couleurs jusqu’à ce que cela vous ressemble.',
+      'step.4.t': 'Mise en ligne', 'step.4.s': 'Nous publions sur votre propre domaine, connectons votre e-mail et vous montrons comment le mettre à jour vous-même.',
+      'faq.eyebrow': 'Questions', 'faq.title': 'Les réponses avant même la question',
+      'faq.1.q': 'Combien de temps prend un site web ?',
+      'faq.1.a': 'Un site d’une page est généralement prêt en deux à quatre jours. Un site de cinq pages demande environ une semaine, dès que nous avons vos textes et vos photos. Le vrai frein, c’est presque toujours le contenu, pas le code — envoyez tout dès le départ et tout va plus vite.',
+      'faq.2.q': 'Combien de modifications sont incluses ?',
+      'faq.2.a': 'Un cycle avec Starter, deux avec Standard, trois avec Premium. Un cycle, c’est vous qui envoyez toutes vos remarques en une fois et nous les appliquons. Les petites corrections — une faute, un numéro erroné — sont toujours gratuites et ne comptent jamais comme un cycle.',
+      'faq.3.q': 'Gérez-vous le domaine et l’hébergement ?',
+      'faq.3.a': 'Oui. Nous configurons l’hébergement et connectons votre domaine, et pour la plupart des petits sites l’hébergement est gratuit. Le domaine est acheté à votre nom et payé au prix du registraire — il vous appartient, pas à nous. Si vous avez déjà un domaine ou un hébergeur, nous travaillons avec ce que vous avez.',
+      'faq.4.q': 'Comment se passe le paiement ?',
+      'faq.4.a': 'La moitié pour démarrer, la moitié à la mise en ligne. Le prix convenu sur WhatsApp est celui de la facture. Les clients locaux paient par virement ou en espèces, les clients internationaux par virement bancaire ou en ligne.',
+      'faq.5.q': 'Quel support après la mise en ligne ?',
+      'faq.5.a': 'Trente jours de corrections gratuites avec Standard, soixante avec Premium — si quelque chose casse, nous le réparons. Ensuite, vous demandez les changements au cas par cas, ou vous prenez un petit forfait mensuel si vous voulez des mises à jour régulières. Vous n’êtes jamais prisonnier : le site est à vous et nous vous remettons tous les accès.',
+      'contact.eyebrow': 'Parlons-en', 'contact.title': 'Parlez-nous de votre entreprise',
+      'contact.sub': 'Envoyez un seul message avec ce que vous faites et ce dont vous avez besoin. Vous recevrez une réponse claire avec un prix fixe — en général le jour même.',
+      'contact.loc': 'Maroc — clients locaux et internationaux',
+      'form.name': 'Votre nom', 'form.namePh': 'ex. Yassine, Salon Lumière',
+      'form.msg': 'De quoi avez-vous besoin ?',
+      'form.msgPh': 'Je tiens un salon de coiffure à Agadir et je voudrais un site simple avec mes prestations et mes tarifs.',
+      'form.send': 'Envoyer sur WhatsApp',
+      'form.hint': 'Cela ouvre WhatsApp avec votre message déjà rédigé. Rien n’est envoyé avant que vous appuyiez sur envoyer.',
+      'form.err': 'Merci d’indiquer votre nom et votre message.',
+      'footer.about': 'Nous concevons, développons et personnalisons des sites web pour les petites entreprises et les indépendants — au Maroc et ailleurs.',
+      'footer.explore': 'Explorer', 'footer.contact': 'Contact',
+      'footer.hours': 'Réponses tous les jours, 9h – 21h',
+      'footer.rights': 'Tous droits réservés.', 'footer.made': 'Conçu et développé au Maroc.'
+    },
+
+    ar: {
+      _dir: 'rtl', _locale: 'fr-FR', _group: false,
+      _title: 'سول ويب إيجنسي — مواقع إلكترونية احترافية للشركات الصغيرة',
+      _desc: 'سول ويب إيجنسي تصمّم وتبني وتخصّص مواقع سريعة ومهيّأة للهاتف للشركات الصغيرة وأصحاب المشاريع. أسعار ثابتة وشفافة تبدأ من 500 درهم. مقرّنا في المغرب ونخدم عملاء في العالم كله.',
+      _wa: {
+        general:  'مرحبًا سول ويب إيجنسي، أرغب في موقع إلكتروني.',
+        starter:  'مرحبًا سول ويب إيجنسي، أنا مهتم بخطة المبتدئ ({price} درهم). أرغب في موقع إلكتروني.',
+        standard: 'مرحبًا سول ويب إيجنسي، أنا مهتم بالخطة القياسية ({price} درهم). أرغب في موقع إلكتروني.',
+        premium:  'مرحبًا سول ويب إيجنسي، أنا مهتم بالخطة المتقدّمة ({price} درهم). أرغب في موقع إلكتروني.',
+        form:     'مرحبًا سول ويب إيجنسي، اسمي {name}. {message}'
+      },
+      'skip': 'الانتقال إلى المحتوى الرئيسي',
+      'nav.services': 'الخدمات', 'nav.work': 'أعمالنا', 'nav.pricing': 'الأسعار',
+      'nav.process': 'طريقة العمل', 'nav.faq': 'الأسئلة الشائعة', 'nav.contact': 'تواصل معنا',
+      'cta.whatsapp': 'تواصل على واتساب', 'cta.whatsappShort': 'واتساب',
+      'cta.work': 'شاهد أعمالنا',
+      'hero.badge': 'مقرّنا في المغرب — نعمل مع عملاء محليين ودوليين',
+      'hero.title': 'مواقع إلكترونية تجعل عملك <span class="hl">لا يُنسى</span>',
+      'hero.sub': 'مواقع مخصّصة وسريعة ومصمّمة للهاتف أولاً للشركات الصغيرة — تُنجَز في أيام، بسعر ثابت تعرفه قبل أن نبدأ.',
+      'hero.note': 'أسعار ثابتة تبدأ من {starter} درهم. بدون رسوم خفيّة ولا فواتير مفاجئة.',
+      'hero.float.t': 'يظهر بشكل مثالي على كل هاتف', 'hero.float.s': 'مُختبَر على أجهزة حقيقية',
+      'trust.1.t': 'الإطلاق في أيام لا في أشهر',
+      'trust.1.s': 'نعمل على مراحل قصيرة ومركّزة حتى يُطلَق موقعك وهو لا يزال مهمًّا لك.',
+      'trust.2.t': 'الهاتف أولاً، دائمًا',
+      'trust.2.s': 'مصمّم للهاتف في المقام الأول، لأن عملاءك يجدونك هناك فعلاً.',
+      'trust.3.t': 'تصميم خاص بك، غير مُعاد تدويره',
+      'trust.3.s': 'ألوانك وصورك وعرضك — تصميم مبني حول عملك، لا حول قالب جاهز.',
+      'trust.4.t': 'إجابات على واتساب',
+      'trust.4.s': 'تتحدث مباشرة مع من يبني موقعك. بلا تذاكر دعم ولا مراكز اتصال.',
+      'services.eyebrow': 'ما نقوم به',
+      'services.title': 'كل ما تحتاجه لتكون على الإنترنت كما يجب',
+      'services.sub': 'خمس خدمات تغطي العمل كاملاً — من الرسم الأول إلى موقع يعمل على نطاقك الخاص.',
+      'svc.1.t': 'تصميم موقع مخصّص',
+      'svc.1.s': 'موقع يُصمَّم من الصفر حول هويتك وعرضك والعملاء الذين تستهدفهم.',
+      'svc.2.t': 'تخصيص قالب جاهز',
+      'svc.2.s': 'وجدت قالبًا يعجبك؟ نُكيّفه ونُنظّف شيفرته ونجعله ملكك حقًّا.',
+      'svc.3.t': 'متجر إلكتروني أو نظام مواعيد',
+      'svc.3.s': 'بِع منتجاتك أو استقبل المواعيد عبر الإنترنت، مع دفع وأجندة يعملان ببساطة.',
+      'svc.4.t': 'إعادة تصميم موقع قائم',
+      'svc.4.s': 'احتفظ بمحتواك وسمعتك، واستبدل المظهر القديم والصفحات البطيئة والعرض المكسور على الهاتف.',
+      'svc.5.t': 'النطاق والاستضافة',
+      'svc.5.s': 'نُجهّز نطاقك واستضافتك وبريدك المهني وشهادة الحماية SSL، ثم نسلّمك المفاتيح وكل شيء موثّق.',
+      'work.eyebrow': 'أعمالنا',
+      'work.sub': 'نحن استوديو حديث، لذلك لا نعرض إلا ما هو حقيقي: موقع واحد أنجزناه بالكامل، ونماذج التصاميم التي نبنيها لأنواع أخرى من الأعمال.',
+      'ph.sample': 'نموذج تصميم',
+      'work.title': 'أين نحن الآن',
+      'ph.live': 'مشروع منشور',
+      'feat.t': 'سول بيرسينغ — أكادير',
+      'feat.s': 'موقع الاستوديو الخاص بنا، أنجزناه من الألف إلى الياء — وهو سبب تأسيس هذه الوكالة. ثلاث لغات، ونموذج حجز يُؤكَّد عبر واتساب، وقائمة أسعار كاملة، ومعرض صور، وأدلة مكتوبة للعناية بعد الوخز.',
+      'feat.f1': 'الفرنسية والإنجليزية والعربية، مع تصميم من اليمين إلى اليسار',
+      'feat.f2': 'نموذج حجز يُؤكَّد عبر واتساب',
+      'feat.f3': 'قائمة أسعار ومعرض صور وأدلة للعناية',
+      'feat.f4': 'مبني للهاتف أولاً وسريع على شبكة 4G',
+      'feat.cta': 'زيارة soulpiercer.com',
+      'work.conceptsLead': 'وهذا ما نبنيه لأنواع أخرى من الأعمال. هذه نماذج تصاميم وليست مشاريع لعملاء — وسيُستبدل كل نموذج بصورة حقيقية عند إطلاق مشروعه.',
+      'promise.eyebrow': 'التزامنا',
+      'promise.title': 'ما تحصل عليه، مكتوبًا',
+      'promise.sub': 'ما زلنا جُددًا بما يكفي لئلا تكون لدينا تقييمات عملاء نعرضها بعد. لذلك، بدل كلام غيرنا، هذا بالضبط ما نلتزم به — ويمكنك مطالبتنا به على واتساب.',
+      'promise.1.t': 'السعر المتفق عليه هو السعر الذي تدفعه',
+      'promise.1.s': 'يُتفق عليه على واتساب قبل أن يبدأ أي شيء، ويُكتب في الفاتورة. ولا يُضاف شيء بعد ذلك.',
+      'promise.2.t': 'كل شيء ملكك',
+      'promise.2.s': 'النطاق مسجّل باسمك، وتُسلَّم إليك كل الصلاحيات عند الإطلاق. ولن تكون مقيّدًا أبدًا.',
+      'promise.3.t': 'إصلاحات مجانية بعد الإطلاق',
+      'promise.3.s': 'ثلاثون يومًا في القياسي وستون في المتقدّم. وإذا تعطّل شيء أصلحناه دون مقابل.',
+      'work.2.t': 'مطعم ومقهى', 'work.2.s': 'قائمة رقمية ومعرض صور وأوقات العمل وخريطة توصل الزبائن إلى الباب.',
+      'work.3.t': 'عيادة ومركز طبي', 'work.3.s': 'العلاجات والفريق والمعلومات العملية وطلبات المواعيد في تصميم هادئ.',
+      'work.4.t': 'متجر إلكتروني', 'work.4.s': 'صفحات المنتجات وسلة الشراء وخيارات التوصيل والدفع، مبنية لتحدّث مخزونك بنفسك.',
+      'pricing.eyebrow': 'الأسعار', 'pricing.title': 'أسعار حقيقية معروضة بصراحة',
+      'pricing.sub': 'لا ينبغي أن تطلب عرض سعر لتعرف تكلفة موقع إلكتروني. هذه أسعارنا.',
+      'pricing.note': 'أسعار ثابتة. بدون رسوم خفيّة.',
+      'plan.from': 'تبدأ من', 'currency': 'درهم', 'plan.popular': 'الأكثر اختيارًا', 'plan.cta': 'ابدأ على واتساب',
+      'plan.1.name': 'المبتدئ', 'plan.1.for': 'لعمل يحتاج صفحة واحدة قوية، على الإنترنت هذا الأسبوع.',
+      'plan.1.f1': 'موقع من صفحة واحدة متوافق مع كل الشاشات',
+      'plan.1.f2': 'زر واتساب ونموذج تواصل',
+      'plan.1.f3': 'تحسين أساسي لمحركات البحث: العنوان والوصف وجاهز لجوجل',
+      'plan.1.f4': 'تهيئة استضافة مجانية ومساعدة في النطاق',
+      'plan.1.f5': 'جولة تعديلات واحدة',
+      'plan.2.name': 'القياسي', 'plan.2.for': 'لعمل قائم يحتاج موقعًا كاملاً وموثوقًا.',
+      'plan.2.f1': 'حتى 5 صفحات بتصميم مخصّص',
+      'plan.2.f2': 'معرض صور وصفحات للخدمات',
+      'plan.2.f3': 'خرائط جوجل وأوقات العمل وقسم للتقييمات',
+      'plan.2.f4': 'تهيئة تحسين محركات البحث ومساعدة في ملف جوجل للأعمال',
+      'plan.2.f5': 'جولتا تعديلات',
+      'plan.2.f6': '30 يومًا من الدعم بعد الإطلاق',
+      'plan.3.name': 'المتقدّم', 'plan.3.for': 'للبيع عبر الإنترنت أو استقبال الحجوزات أو خدمة عملائك بعدة لغات.',
+      'plan.3.f1': 'حتى 10 صفحات بتصميم متقدّم',
+      'plan.3.f2': 'متجر إلكتروني أو نظام حجوزات',
+      'plan.3.f3': 'حتى ثلاث لغات من بينها العربية',
+      'plan.3.f4': 'تحسين متقدّم لمحركات البحث وإحصاءات للزوار',
+      'plan.3.f5': 'تحسين السرعة وضغط الصور',
+      'plan.3.f6': 'ثلاث جولات تعديلات و60 يومًا من الدعم',
+      'process.eyebrow': 'كيف نعمل', 'process.title': 'أربع خطوات بلا مصطلحات معقّدة',
+      'process.sub': 'تعرف دائمًا ما الخطوة التالية وما نحتاجه منك.',
+      'step.1.t': 'راسلنا', 'step.1.s': 'حدّثنا عن عملك على واتساب. نرد بخطة وسعر ثابت، دون نماذج تملؤها.',
+      'step.2.t': 'معاينة التصميم', 'step.2.s': 'ترى معاينة حقيقية لصفحتك الرئيسية قبل أن تلتزم بالعمل كاملاً.',
+      'step.3.t': 'التنفيذ والتعديلات', 'step.3.s': 'نبني كل الصفحات، ثم نعدّل النصوص والصور والألوان حتى تشبهك.',
+      'step.4.t': 'الإطلاق', 'step.4.s': 'ننشر الموقع على نطاقك الخاص، ونربط بريدك، ونعلّمك كيف تحدّثه بنفسك.',
+      'faq.eyebrow': 'أسئلة', 'faq.title': 'إجابات قبل أن تسأل',
+      'faq.1.q': 'كم يستغرق إنجاز الموقع؟',
+      'faq.1.a': 'موقع من صفحة واحدة يكون جاهزًا عادة في يومين إلى أربعة أيام. وموقع من خمس صفحات يحتاج نحو أسبوع بعد وصول نصوصك وصورك. العائق الحقيقي غالبًا هو المحتوى لا البرمجة، فإذا أرسلت كل شيء من البداية سار العمل أسرع.',
+      'faq.2.q': 'كم عدد التعديلات المتاحة؟',
+      'faq.2.a': 'جولة واحدة في المبتدئ، وجولتان في القياسي، وثلاث في المتقدّم. والجولة تعني أن ترسل كل ملاحظاتك مرة واحدة ونطبّقها. أما التصحيحات الصغيرة — خطأ مطبعي أو رقم هاتف خاطئ — فهي مجانية دائمًا ولا تُحسب جولة.',
+      'faq.3.q': 'هل تتولّون النطاق والاستضافة؟',
+      'faq.3.a': 'نعم. نُهيّئ الاستضافة ونربط نطاقك، والاستضافة مجانية لمعظم المواقع الصغيرة. ويُشترى النطاق باسمك وبسعر الجهة المسجِّلة — فهو ملكك لا ملكنا. وإن كان لديك نطاق أو استضافة فنعمل بما لديك.',
+      'faq.4.q': 'كيف تتم عملية الدفع؟',
+      'faq.4.a': 'النصف عند البداية والنصف عند الإطلاق. والسعر المتفق عليه على واتساب هو السعر في الفاتورة. العملاء المحليون يدفعون بتحويل بنكي أو نقدًا، والدوليون بتحويل بنكي أو عبر الإنترنت.',
+      'faq.5.q': 'ما الدعم بعد الإطلاق؟',
+      'faq.5.a': 'ثلاثون يومًا من الإصلاحات المجانية في القياسي وستون في المتقدّم — أي خلل نصلحه. وبعد ذلك تطلب التغييرات واحدة واحدة، أو تختار خطة شهرية صغيرة إن أردت تحديثات منتظمة. ولن تكون مقيّدًا أبدًا: الموقع ملكك ونسلّمك كل الصلاحيات.',
+      'contact.eyebrow': 'لنتحدّث', 'contact.title': 'حدّثنا عن عملك',
+      'contact.sub': 'أرسل رسالة واحدة تشرح ما تعمله وما تحتاجه. ستحصل على جواب صريح بسعر ثابت، في اليوم نفسه عادة.',
+      'contact.loc': 'المغرب — نخدم عملاء محليين ودوليين',
+      'form.name': 'اسمك', 'form.namePh': 'مثال: ياسين، صالون لوميير',
+      'form.msg': 'ما الذي تحتاجه؟',
+      'form.msgPh': 'أدير صالون حلاقة في أكادير وأريد موقعًا بسيطًا يعرض خدماتي وأسعاري.',
+      'form.send': 'أرسل على واتساب',
+      'form.hint': 'سيفتح هذا واتساب والرسالة مكتوبة مسبقًا. لا يُرسل شيء حتى تضغط على إرسال هناك.',
+      'form.err': 'يرجى كتابة اسمك ورسالتك.',
+      'footer.about': 'نصمّم ونبني ونخصّص مواقع إلكترونية للشركات الصغيرة وأصحاب المشاريع — في المغرب وخارجه.',
+      'footer.explore': 'تصفّح', 'footer.contact': 'تواصل',
+      'footer.hours': 'نرد كل يوم من 9:00 إلى 21:00',
+      'footer.rights': 'جميع الحقوق محفوظة.', 'footer.made': 'تصميم وتنفيذ في المغرب.'
+    }
+  };
+
+  /* ---------------------------------------------------------------
+     3. BEHAVIOUR
+     --------------------------------------------------------------- */
+  var LANGS = ['en', 'fr', 'ar'];
+  var STORE_KEY = 'swa-lang';
+  var current = 'en';
+  var html = document.documentElement;
+  var $  = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* Arabic shows plain digits; EN/FR group thousands */
+  function money(n) {
+    if (T[current]._group === false) return String(n);
+    return n.toLocaleString(T[current]._locale).replace(/\u202F/g, '\u00A0');
+  }
+
+  /* Fill {price} / {starter} tokens inside a string */
+  function fill(str, extra) {
+    return String(str)
+      .replace(/\{starter\}/g, money(PRICE_STARTER))
+      .replace(/\{price\}/g, extra && extra.price != null ? money(extra.price) : '')
+      .replace(/\{name\}/g, extra && extra.name ? extra.name : '')
+      .replace(/\{message\}/g, extra && extra.message ? extra.message : '');
+  }
+
+  function waLink(kind, extra) {
+    var dict = T[current]._wa;
+    var text = fill(dict[kind] || dict.general, extra);
+    return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text);
+  }
+
+  /* Pick the starting language: saved choice → browser language → English */
+  function detectLang() {
+    try {
+      var saved = localStorage.getItem(STORE_KEY);
+      if (saved && LANGS.indexOf(saved) > -1) return saved;
+    } catch (e) { /* private mode — ignore */ }
+    var nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    return LANGS.indexOf(nav) > -1 ? nav : 'en';
+  }
+
+  function applyLang(lang) {
+    if (LANGS.indexOf(lang) === -1) lang = 'en';
+    current = lang;
+    var d = T[lang];
+
+    html.setAttribute('lang', lang);
+    html.setAttribute('dir', d._dir);
+    document.title = d._title;
+    var meta = $('meta[name="description"]');
+    if (meta) meta.setAttribute('content', d._desc);
+
+    /* Plain text nodes */
+    $$('[data-i18n]').forEach(function (el) {
+      var v = d[el.getAttribute('data-i18n')];
+      if (v != null) el.textContent = fill(v);
+    });
+    /* Strings that contain our own markup (hero headline) */
+    $$('[data-i18n-html]').forEach(function (el) {
+      var v = d[el.getAttribute('data-i18n-html')];
+      if (v != null) el.innerHTML = fill(v);
+    });
+    /* Placeholders and aria-labels */
+    $$('[data-i18n-ph]').forEach(function (el) {
+      var v = d[el.getAttribute('data-i18n-ph')];
+      if (v != null) el.setAttribute('placeholder', fill(v));
+    });
+    $$('[data-i18n-aria]').forEach(function (el) {
+      var v = d[el.getAttribute('data-i18n-aria')];
+      if (v != null) el.setAttribute('aria-label', fill(v));
+    });
+
+    /* Prices */
+    $$('[data-price]').forEach(function (el) {
+      var k = el.getAttribute('data-price');
+      if (PRICES[k] != null) el.textContent = money(PRICES[k]);
+    });
+
+    /* WhatsApp links */
+    $$('.js-wa').forEach(function (a) {
+      var kind = a.getAttribute('data-wa') || 'general';
+      a.setAttribute('href', waLink(kind, { price: PRICES[kind] }));
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noopener');
+    });
+
+    /* Switcher state */
+    $$('.lang button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
+    });
+
+    var err = $('#form-error');
+    if (err) err.textContent = '';
+
+    try { localStorage.setItem(STORE_KEY, lang); } catch (e) { /* ignore */ }
+  }
+
+  $$('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () { applyLang(b.getAttribute('data-lang')); });
+  });
+
+  /* --- Sticky header shadow --- */
+  var hdr = $('#hdr');
+  var onScroll = function () { hdr.classList.toggle('stuck', window.scrollY > 12); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* --- Mobile menu --- */
+  var burger = $('#burger');
+  var nav = $('#nav');
+  function setMenu(open) {
+    nav.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  burger.addEventListener('click', function () {
+    setMenu(burger.getAttribute('aria-expanded') !== 'true');
+  });
+  $$('#nav a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true') {
+      setMenu(false); burger.focus();
+    }
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 960) setMenu(false);
+  });
+
+  /* --- FAQ accordion: each item toggles independently, keyboard friendly --- */
+  $$('.ac-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      panel.setAttribute('data-open', String(!open));
+    });
+  });
+
+  /* --- Fade-up on scroll --- */
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = $$('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach(function (el, i) {
+      el.style.transitionDelay = (i % 4) * 70 + 'ms';
+      io.observe(el);
+    });
+  }
+
+  /* --- Contact form → opens WhatsApp with the message prefilled --- */
+  var form = $('#wa-form');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('#f-name').value.trim();
+    var msg = $('#f-msg').value.trim();
+    var err = $('#form-error');
+    if (!name || !msg) {
+      err.textContent = T[current]['form.err'];
+      (!name ? $('#f-name') : $('#f-msg')).focus();
+      return;
+    }
+    err.textContent = '';
+    var url = waLink('form', { name: name, message: msg });
+    /* A real link click works in every browser, including inside preview frames */
+    var a = document.createElement('a');
+    a.href = url; a.target = '_blank'; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  /* --- Footer year --- */
+  $('#year').textContent = new Date().getFullYear();
+
+  /* --- Go --- */
+  applyLang(detectLang());
+})();
+</script>
+</body>
+</html>
